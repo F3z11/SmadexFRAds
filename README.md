@@ -37,23 +37,14 @@ Given a test sample `x`, FAISS returns K nearest neighbors.
 ### **Head 1 — Buyer Probability**
 P(buyer | x) = mean( buyer_d7 of KNN )
 
-markdown
-Copy code
-
 ### **Head 2 — Zero-Aware Buyer Revenue**
 Zero purchases are excluded:
 
 buyer_iaps = iap_revenue_d7 of neighbors where revenue > 0
 E[iap | buyer] = mean(buyer_iaps)
 
-markdown
-Copy code
-
 ### **Final Prediction**
 prediction = P(buyer | x) * E[iap | buyer]
-
-yaml
-Copy code
 
 This:
 - Avoids zero-inflation
@@ -62,29 +53,3 @@ This:
 - Automatically adapts to clusters of paying users
 
 ---
-
-## 📁 Folder Structure
-
-.
-├── knn/
-│ ├── scaler.pkl
-│ ├── target_encoder.pkl
-│ ├── categorical_features.pkl
-│ ├── numerical_features.pkl
-│ ├── dict_cols_to_explode.pkl
-│ ├── category_list_columns.pkl
-│ ├── numerical_missing_flags.pkl
-│ ├── all_features.pkl
-│ ├── X_train_matrix.pkl
-│ ├── y_train_vector.pkl
-│ ├── mean_iap_revenue_d7.pkl
-│ └── ...
-├── train/
-│ └── train/datetime=/...
-├── test/
-│ └── test/datetime=/...
-├── submission.csv
-└── main.py
-
-yaml
-Copy code
